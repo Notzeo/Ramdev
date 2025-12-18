@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogasthali - Yoga Correction</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+</head>
+<body>
+
+    <div id="landing-page" class="container">
+        <h1>Yogasthali</h1>
+        <p>Your personal AI yoga guide. Master your asanas with real-time posture correction designed for beginners.</p>
+        <button onclick="navigateTo('selection')">Start Practicing</button>
+    </div>
+
+    <div id="selection-page" class="container" style="display: none;">
+        <h2>Select an Asana</h2>
+        <select id="pose-dropdown">
+            <option value="tadasana">Tadasana (Mountain Pose)</option>
+            <option value="warrior2">Warrior II (Virabhadrasana II)</option>
+            <option value="tree">Tree Pose (Vrikshasana)</option>
+            <option value="triangle">Triangle Pose (Trikonasana)</option>
+            <option value="dog">Downward Dog (Adho Mukha Svanasana)</option>
+        </select>
+        <br><br>
+        <button onclick="startDetection()">Start Detection</button>
+        <button class="secondary" onclick="navigateTo('landing')">Back</button>
+    </div>
+
+    <div id="detection-page" class="container" style="display: none;">
+        <div id="canvas-wrapper"></div>
+        <div id="feedback-panel">
+            <h3 id="current-pose-name">Pose</h3>
+            <div class="accuracy-box">
+                Accuracy: <span id="accuracy-val">0</span>%
+            </div>
+            <p id="correction-text">Align your body to start...</p>
+            <button class="stop-btn" onclick="stopDetection()">Stop & Back</button>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
